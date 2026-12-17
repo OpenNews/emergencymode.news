@@ -25,7 +25,8 @@
       if (typeof navigator.getBattery !== "function") return false;
       try {
         const battery = await navigator.getBattery();
-        return Number.isFinite(battery?.level) && battery.level <= 0.2 && battery.charging !== true;
+        const notCharging = battery.charging !== true;
+        return Number.isFinite(battery?.level) && notCharging && battery.level <= 0.2;
       } catch {
         return false;
       }
